@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | AyameKawaii</title>
+<meta name="description" content="About AyameKawaii: free NiaListon GIFs, open requests, and how to get in touch.">
+<meta name="theme-color" content="#0b0b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>✨</b> AyameKawaii</a>
+    <div class="links">
+      <a class="btn hide-sm" href="index.html">Gallery</a>
+      <a class="btn hide-sm on" href="about.html">About</a>
+      <a class="btn hide-sm" href="#contact">Contact</a>
+      <a class="btn primary" href="https://giphy.com/channel/AyameKawaii" target="_blank" rel="noopener">GIPHY ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-hero">
+    <div class="avatar" aria-hidden="true">A</div>
+    <div>
+      <div class="pill"><span></span> Open for GIF requests</div>
+      <h1>Hi, I'm <em style="font-style:normal;background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent">AyameKawaii</em></h1>
+      <p>I do GIFs of NiaListon. I don't charge any money for GIFs, so if you have any request, just ask!</p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h2>About this site</h2>
+    <div class="panel">
+      <p>This is my little home for NiaListon GIFs. Every GIF is free to browse, copy and download, and new ones are added regularly.</p>
+      <p>You can also find the whole collection on <a href="https://giphy.com/channel/AyameKawaii" target="_blank" rel="noopener" style="color:var(--text)">GIPHY</a>, so you can send them straight from your favourite apps.</p>
+      <p class="jp">お金は無い、GIFリクエストは無料です。お気軽にどうぞ!</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>How requests work</h2>
+    <div class="cols">
+      <div class="step"><i>1</i><h3>Tell me the moment</h3><p>Send me the episode or scene and roughly where the moment happens.</p></div>
+      <div class="step"><i>2</i><h3>I make the GIF</h3><p>I cut it, size it and loop it so it is ready to share.</p></div>
+      <div class="step"><i>3</i><h3>You get it, free</h3><p>It goes up on this site and on GIPHY. No payment, ever.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <h2>Contact</h2>
+    <div class="panel contact">
+      <div>
+        <p>Have a request, a question, or just want to say hi? Send me an email and I'll get back to you.</p>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:wegohong8899@gmail.com">Send an email</a>
+          <a class="btn" href="https://giphy.com/channel/AyameKawaii" target="_blank" rel="noopener">GIPHY channel ↗</a>
+        </div>
+      </div>
+      <div class="mail">
+        <div><small>Email</small><code id="email">wegohong8899@gmail.com</code></div>
+        <button class="btn" id="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Are the GIFs really free?</summary><p>Yes. I don't charge anything for GIFs or for requests.</p></details>
+      <details><summary>How do I ask for a GIF?</summary><p>Email me with the scene you'd like, or leave a request on my GIPHY channel. The more detail about the moment, the better.</p></details>
+      <details><summary>Where can I use them?</summary><p>You can download them from the gallery, or find them on GIPHY to send them in chats and stories.</p></details>
+      <details><summary>How often are new GIFs added?</summary><p>Regularly. Check the gallery or follow my GIPHY channel to see new ones.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> AyameKawaii</span>
+    <span><a href="index.html">Gallery</a> · <a href="#contact">Contact</a> · <a href="https://giphy.com/channel/AyameKawaii" target="_blank" rel="noopener">GIPHY</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+const toast = document.getElementById("toast");
+document.getElementById("copy").onclick = async () => {
+  const t = document.getElementById("email").textContent;
+  try { await navigator.clipboard.writeText(t); toast.textContent = "Email copied!"; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast.textContent = "Press Ctrl+C to copy"; }
+  toast.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => toast.classList.remove("show"), 1800);
+};
+</script>
+</body>
+</html>

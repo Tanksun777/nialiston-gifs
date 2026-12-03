@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NiaListon GIFs | AyameKawaii</title>
+<meta name="description" content="A free GIF collection of NiaListon by AyameKawaii. Browse, copy and download. GIF requests are free!">
+<meta property="og:title" content="NiaListon GIFs | AyameKawaii">
+<meta property="og:description" content="Free NiaListon GIFs. Browse, copy and download. Requests welcome!">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>✨</b> AyameKawaii</a>
+    <div class="links">
+      <a class="btn hide-sm on" href="index.html">Gallery</a>
+      <a class="btn hide-sm" href="about.html">About</a>
+      <a class="btn hide-sm" href="about.html#contact">Contact</a>
+      <a class="btn primary" href="https://giphy.com/channel/AyameKawaii" target="_blank" rel="noopener">GIPHY ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="pill"><span></span> New GIFs added regularly</div>
+  <h1><em>NiaListon</em><br>GIF Collection</h1>
+  <p>Cute, expressive and totally free. Browse the collection, copy a link or download your favourites.</p>
+  <div class="cta">
+    <a class="btn primary" href="#gallery">Browse GIFs ↓</a>
+    <a class="btn" href="https://giphy.com/channel/AyameKawaii" target="_blank" rel="noopener">Follow on GIPHY</a>
+  </div>
+  <div class="stats">
+    <div><strong id="count">14</strong><small>GIFs</small></div>
+    <div><strong>Free</strong><small>To use</small></div>
+    <div><strong>Open</strong><small>Requests</small></div>
+  </div>
+</header>
+
+<main class="wrap" id="gallery">
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <div class="search"><input id="q" type="search" placeholder="Search GIFs…" aria-label="Search GIFs"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <section class="about" id="about">
+    <div>
+      <h2>I do GIFs of NiaListon.</h2>
+      <p>I don't charge any money for GIFs, so if you have any request, just ask!<br>
+      GIFリクエストは無料です。お気軽にどうぞ!</p>
+      <div class="cta" style="justify-content:flex-start;margin-top:22px">
+        <a class="btn primary" href="about.html#contact">Send a request</a>
+        <a class="btn" href="about.html">About me</a>
+      </div>
+    </div>
+    <ul>
+      <li><b>💸</b><div><span>100% free</span><small>No charge for GIFs or requests.</small></div></li>
+      <li><b>⚡</b><div><span>Ready to share</span><small>Copy a link or download in one click.</small></div></li>
+      <li><b>💬</b><div><span>Requests welcome</span><small>Tell me which moment you'd like as a GIF.</small></div></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> AyameKawaii</span>
+    <span><a href="about.html">About</a> · <a href="about.html#contact">Contact</a> · <a href="https://giphy.com/channel/AyameKawaii" target="_blank" rel="noopener">GIPHY</a></span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="GIF preview">
+  <div class="lb">
+    <div class="lb-img">
+      <button class="close" id="lbClose" aria-label="Close">✕</button>
+      <button class="nav-btn prev" id="prev" aria-label="Previous">‹</button>
+      <img id="lbImg" alt="">
+      <button class="nav-btn next" id="next" aria-label="Next">›</button>
+    </div>
+    <div class="lb-bar">
+      <div><h3 id="lbTitle"></h3><small id="lbSub"></small></div>
+      <div class="lb-actions">
+        <button class="btn" id="copyLink">Copy link</button>
+        <a class="btn primary" id="dl" download>Download</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---- Edit this list to add / rename GIFs. Files live in the /gifs folder. ---- */
+const GIFS = [
+  {file:"01_NiaListon.gif",   title:"Ready to Fight",       tags:["solo","action"]},
+  {file:"02_NiaListon.gif",   title:"Secret Plans",         tags:["group"]},
+  {file:"03_NiaListon.gif",   title:"Together",             tags:["group"]},
+  {file:"04_NiaListon.gif",   title:"Big Smile",            tags:["solo","reaction"]},
+  {file:"05_NiaListon.gif",   title:"Everyone's Watching",  tags:["group"]},
+  {file:"06_NiaListon.gif",   title:"Late Night Thoughts",  tags:["solo"]},
+  {file:"07_NiaListon.gif",   title:"Green Fields",         tags:["scenery"]},
+  {file:"08_NiaListon.gif",   title:"Glued to the Screen",  tags:["solo"]},
+  {file:"09_NiaListon.gif",   title:"Side Glance",          tags:["solo"]},
+  {file:"10_NiaListon.gif",   title:"Squad Goals",          tags:["group"]},
+  {file:"11_NiaListon_a.gif", title:"Turning Away",         tags:["solo"]},
+  {file:"12_NiaListon.gif",   title:"So Excited!",          tags:["group","reaction"]},
+  {file:"13_NiaListon.gif",   title:"Gentle Smile",         tags:["solo","reaction","transparent"]},
+  {file:"14_NiaListon.gif",   title:"Cheer Up!",            tags:["solo","reaction"]}
+];
+const FILTERS = ["all","solo","group","reaction","scenery"];
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), chips = $("#chips"), q = $("#q");
+let filter = "all", view = [], cur = 0;
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const path = g => "gifs/" + encodeURIComponent(g.file);
+const abs = g => new URL(path(g), location.href).href;
+
+$("#count").textContent = GIFS.length;
+$("#yr").textContent = new Date().getFullYear();
+
+FILTERS.forEach(f => {
+  const b = document.createElement("button");
+  b.className = "chip" + (f === filter ? " on" : "");
+  b.textContent = f === "all" ? "All" : cap(f);
+  b.onclick = () => { filter = f; [...chips.children].forEach(c => c.classList.toggle("on", c === b)); render(); };
+  chips.appendChild(b);
+});
+q.addEventListener("input", render);
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  view = GIFS.filter(g => (filter === "all" || g.tags.includes(filter)) &&
+    (!term || (g.title + " " + g.tags.join(" ") + " " + g.file).toLowerCase().includes(term)));
+  grid.innerHTML = "";
+  if (!view.length){ grid.innerHTML = '<p class="empty">No GIFs found. Try another search.</p>'; return; }
+  view.forEach((g, i) => {
+    const c = document.createElement("button");
+    c.className = "card"; c.style.animationDelay = (i * 45) + "ms";
+    c.setAttribute("aria-label", "Open " + g.title);
+    c.innerHTML = `<div class="thumb"><img loading="lazy" src="${path(g)}" alt="${g.title}"><span class="num">${g.file.slice(0,2)}</span><span class="open">↗</span></div>
+      <div class="meta"><h3>${g.title}</h3><div class="tags">${g.tags.map(t => `<span>#${t}</span>`).join("")}</div></div>`;
+    c.onclick = () => show(i);
+    grid.appendChild(c);
+  });
+}
+
+const lb = $("#lb");
+function show(i){
+  cur = (i + view.length) % view.length;
+  const g = view[cur];
+  $("#lbImg").src = path(g); $("#lbImg").alt = g.title;
+  $("#lbTitle").textContent = g.title;
+  $("#lbSub").textContent = g.tags.map(t => "#" + t).join("  ") + "  ·  " + (cur + 1) + " / " + view.length;
+  $("#dl").href = path(g); $("#dl").setAttribute("download", g.file);
+  if (!lb.open) lb.showModal();
+}
+$("#prev").onclick = () => show(cur - 1);
+$("#next").onclick = () => show(cur + 1);
+$("#lbClose").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+
+const toast = $("#toast");
+function say(m){ toast.textContent = m; toast.classList.add("show"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("show"), 1800); }
+$("#copyLink").onclick = async () => {
+  const url = abs(view[cur]);
+  try { await navigator.clipboard.writeText(url); say("Link copied!"); }
+  catch { prompt("Copy this link:", url); }
+};
+render();
+</script>
+</body>
+</html>
